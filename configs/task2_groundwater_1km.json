@@ -1,0 +1,47 @@
+{
+  "task": "task2_groundwater_1km",
+  "description": "Task 2: 1-km monthly groundwater-head anomaly and monitoring well attribution",
+  "window": {
+    "seq_len": 24,
+    "min_lag": 1,
+    "exclude_oldest": 3
+  },
+  "data": {
+    "deseasonalize": "none",
+    "scaler": "minmax_0.1_1.0",
+    "loss_scope": "target_only"
+  },
+  "model": {
+    "d_model": 512,
+    "n_head": 4,
+    "n_layers": 4,
+    "ffn_hidden": 1024,
+    "dropout": 0.0,
+    "tau": 1.0,
+    "use_geo": true,
+    "norm": "layernorm",
+    "cond_gate": true,
+    "gate_hidden": 64,
+    "gate_anom": true,
+    "lag_head": 21,
+    "lag_head_anchor": "zero",
+    "out_init": "centered"
+  },
+  "train": {
+    "lr": 0.0003,
+    "kernel_lr": 0.01,
+    "gate_lr": 0.003,
+    "weight_decay": 0.05,
+    "batch_size": 1024,
+    "max_iters": 6000,
+    "warmup_iters": 300,
+    "seed": 42
+  },
+  "attribution": {
+    "primary_method": "attnlrp_distributed_lag",
+    "positive_only_lag": true,
+    "include_ig_crosscheck": false,
+    "ig_steps": 8
+  }
+}
+
